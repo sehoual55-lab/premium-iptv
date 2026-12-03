@@ -347,6 +347,7 @@ select.in{appearance:none;-webkit-appearance:none;font-weight:700;cursor:pointer
   function msgLang(t) {
     t = " " + t.toLowerCase() + " ";
     if (/merhaba|istiyorum|paket(ini)?\b|bağlantı/.test(t)) return "tr";
+    if (/\b(ik wil|ik heb|goedendag|jullie|maanden|alstublieft)\b/.test(t)) return "nl";
     if (/\b(hallo|ich|möchte|interessiere|verbindung|monate)\b/.test(t)) return "de";
     if (/\b(bonjour|salut|je |j'ai|souhaite|abonnement|mois|écran)/.test(t)) return "fr";
     if (/\b(hola|quiero|meses|información)\b/.test(t)) return "es";
@@ -406,7 +407,8 @@ select.in{appearance:none;-webkit-appearance:none;font-weight:700;cursor:pointer
       if (price) d.push(price.trim());
       return T.hi + " " + f(T.order, { p: name ? f(T.plan, { n: name }) : T.any, s: s }) + (d.length ? " " + d.join(" · ") + "." : "") + " " + T.next;
     }
-    if (/help|aide|hilfe|yardım|ayuda|aiuto|hulp|ajuda|pomoc/i.test(t)) return T.hi + " " + f(T.help, { s: s });
+    if (/need (some )?help|besoin d'aide|brauche hilfe|yardıma ihtiyacım|necesito ayuda|bisogno di aiuto|hulp nodig|preciso de ajuda|potrzebuję pomocy|probl[eè]m|not working|ne (marche|fonctionne) pas|funktioniert nicht|çalışmıyor|no funciona|support/i.test(t))
+      return T.hi + " " + f(T.help, { s: s });
     return T.hi + " " + f(T.q, { s: s });
   }
   var WA = /^(?:https?:)?\/\/(?:wa\.me|api\.whatsapp\.com|web\.whatsapp\.com)\//i;
@@ -420,10 +422,16 @@ select.in{appearance:none;-webkit-appearance:none;font-weight:700;cursor:pointer
     } catch (e) { return url; }
   }
   window.spWaFix = fix;
-  document.addEventListener("click", function (e) {
+  function onPress(e) {
     var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
-    if (a && WA.test(a.getAttribute("href") || "")) a.setAttribute("href", fix(a.href));
-  }, true);
+    if (!a || !WA.test(a.getAttribute("href") || "")) return;
+    var nu = fix(a.href);
+    if (nu !== a.href) a.setAttribute("href", nu);
+  }
+  /* window + capture: runs before the site's own click handlers; pointer/touch/key come before the click itself */
+  ["pointerdown", "mousedown", "touchstart", "keydown", "click"].forEach(function (t) {
+    window.addEventListener(t, onPress, { capture: true, passive: true });
+  });
   var op = window.open;
   window.open = function (url) {
     var args = Array.prototype.slice.call(arguments);
