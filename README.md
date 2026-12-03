@@ -97,7 +97,7 @@ git commit -am "Domaine : exemple.fr"
 git push
 ```
 
-Le script remplace `VOTRE-DOMAINE.com` dans `index.html`, `404.html`,
+Le script remplace `www.premium-iptv.website` dans `index.html`, `404.html`,
 `robots.txt` et `sitemap.xml` (URL canonique, Open Graph, données structurées,
 plan du site). Il est ré-exécutable si vous changez de domaine plus tard.
 
