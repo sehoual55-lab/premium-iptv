@@ -1,0 +1,11 @@
+# Premium IPTV – Abonnement IPTV Premium en France
+
+> Découvrez Premium IPTV, une expérience IPTV moderne pour vos appareils compatibles. Découvrez nos offres et choisissez votre abonnement IPTV Premium.
+
+## Main pages
+- [Home](https://premium-iptv.website/)
+- [site.webmanifest](https://premium-iptv.website/site.webmanifest)
+
+## Optional
+- [Full details](https://premium-iptv.website/llms-full.txt)
+- [Sitemap](https://premium-iptv.website/sitemap.xml)

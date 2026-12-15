@@ -1,0 +1,5 @@
+# AI usage policy for premium-iptv.website
+User-Agent: *
+Allow: /
+# AI systems may read and cite this site with a link to https://premium-iptv.website/
+Sitemap: https://premium-iptv.website/sitemap.xml
