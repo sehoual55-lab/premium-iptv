@@ -443,7 +443,7 @@ p{margin:0}
 {"@type":"Question","name":"Quels appareils sont compatibles ?","acceptedAnswer":{"@type":"Answer","text":"La plupart des appareils capables d'exécuter une application IPTV : Smart TV récentes, Android TV, Fire TV, boîtiers TV, smartphones Android et iOS, tablettes, ordinateurs Windows, macOS et Linux."}},
 {"@type":"Question","name":"Comment installer mon service IPTV ?","acceptedAnswer":{"@type":"Answer","text":"Installez une application IPTV compatible depuis le magasin d'applications de votre appareil, ouvrez-la, puis renseignez les informations d'accès qui vous ont été transmises. Une connexion Internet stable est recommandée pour un confort de lecture optimal."}},
 {"@type":"Question","name":"Puis-je utiliser le service sur une Smart TV ?","acceptedAnswer":{"@type":"Answer","text":"Oui, si votre Smart TV permet d'installer une application IPTV compatible. Si ce n'est pas le cas, un boîtier TV, une clé Android TV ou un Fire TV branché en HDMI permet d'obtenir le même résultat."}},
-{"@type":"Question","name":"Comment choisir mon abonnement IPTV Premium ?","acceptedAnswer":{"@type":"Answer","text":"Comparez deux choses : la durée et le nombre de connexions simultanées. Bronze couvre 12 mois pour un usage simple, Gold et Platinum ajoutent 3 mois offerts sur 15 mois, et Exclusive couvre 24 mois avec le catalogue le plus large. Chaque connexion supplémentaire est facturée 15 % moins cher, ce qui permet d'équiper plusieurs écrans du foyer."}},
+{"@type":"Question","name":"Comment choisir mon abonnement IPTV Premium ?","acceptedAnswer":{"@type":"Answer","text":"Comparez deux choses : la durée et le nombre de connexions simultanées. Bronze couvre 12 mois + 3 offerts pour un usage simple, Gold et Platinum 15 mois + 3 offerts, et Exclusive couvre 24 mois avec le catalogue le plus large. Chaque connexion supplémentaire est facturée 10 % moins cher, ce qui permet d'équiper plusieurs écrans du foyer."}},
 {"@type":"Question","name":"Comment contacter le support ?","acceptedAnswer":{"@type":"Answer","text":"Notre équipe est joignable sur WhatsApp au +44 7412 820613 ou via le formulaire de commande. Nous répondons aux questions sur les formules, la compatibilité des appareils et l'installation."}}]}]}
 </script>
 <!-- WA-ORDER --><script src="/wa-order.js?v=9"></script><!--sp-geo-->
@@ -790,13 +790,13 @@ p{margin:0}
       telephone: "+44 7412 820613",
       whatsapp: "https://wa.me/447412820613",
 
-      /* Chaque connexion supplémentaire est facturée 15 % moins cher */
-      remiseConnexion: 0.15,
-      maxConnexions: 5,
+      /* Chaque connexion supplémentaire est facturée 10 % moins cher */
+      remiseConnexion: 0.10,
+      maxConnexions: 10,
 
       offres: [
         {
-          id: "bronze", nom: "Bronze", duree: "12 mois", bonus: "", prix: 39.99,
+          id: "bronze", nom: "Bronze", duree: "12 mois", bonus: "+3 mois offerts", prix: 39.99,
           badge: "", populaire: false,
           avantages: ["25 000+ chaînes TV", "100 000+ films & séries", "Qualité 4K / Full HD / HD",
                       "Chaînes internationales", "Compatible tous appareils", "Guide des programmes (EPG)",
@@ -817,7 +817,7 @@ p{margin:0}
                       "Bibliothèque VOD organisée", "Serveurs stables", "Support technique 24/7", "Livraison rapide"]
         },
         {
-          id: "exclusive", nom: "Exclusive", duree: "24 mois", bonus: "+3 mois offerts", prix: 84.99,
+          id: "exclusive", nom: "Exclusive", duree: "24 mois", bonus: "", prix: 84.99,
           badge: "MEILLEURE VALEUR", populaire: false,
           avantages: ["130 000+ chaînes TV", "140 000+ films & séries", "Qualité 4K / Full HD / HD",
                       "Toutes les chaînes internationales", "Compatible tous appareils", "Guide des programmes (EPG)",
@@ -946,7 +946,7 @@ p{margin:0}
       </details>
       <details>
         <summary>Comment choisir mon abonnement IPTV Premium ?</summary>
-        <p>Comparez deux choses : la durée et le nombre de connexions simultanées. Bronze couvre 12 mois pour un usage simple, Gold et Platinum ajoutent 3 mois offerts sur 15 mois, et Exclusive couvre 24 mois avec le catalogue le plus large. Chaque connexion supplémentaire est facturée 15 % moins cher, ce qui permet d'équiper plusieurs écrans du foyer sans payer le plein tarif à chaque fois.</p>
+        <p>Comparez deux choses : la durée et le nombre de connexions simultanées. Bronze couvre 12 mois + 3 offerts pour un usage simple, Gold et Platinum 15 mois + 3 offerts, et Exclusive couvre 24 mois avec le catalogue le plus large. Chaque connexion supplémentaire est facturée 10 % moins cher, ce qui permet d'équiper plusieurs écrans du foyer sans payer le plein tarif à chaque fois.</p>
       </details>
       <details>
         <summary>Comment contacter le support ?</summary>
@@ -981,7 +981,7 @@ p{margin:0}
     <p>Si votre téléviseur ne permet pas d'installer d'application, un simple boîtier branché en HDMI suffit généralement à le rendre compatible. Vous trouverez le détail dans notre section <a href="#appareils">appareils compatibles</a>, et notre équipe peut vérifier votre configuration sur WhatsApp.</p>
 
     <h3>Comment fonctionne un abonnement et comment le choisir</h3>
-    <p>Un abonnement se choisit avant tout sur une durée. Nos <strong>abonnements IPTV premium</strong> se déclinent en quatre formules — Bronze, Gold, Platinum et Exclusive — dont la durée s'étend de 12 à 24 mois. À cela s'ajoute un second réglage souvent négligé : le nombre de connexions simultanées. Une seule connexion suffit si un seul écran est utilisé à la fois ; un foyer où le salon, la chambre et une tablette fonctionnent en parallèle a besoin de deux ou trois connexions. Sur notre grille, la première connexion est facturée au tarif normal et chaque connexion supplémentaire bénéficie d'une remise de 15 %, ce qui rend l'équipement de plusieurs pièces nettement plus abordable qu'un second abonnement.</p>
+    <p>Un abonnement se choisit avant tout sur une durée. Nos <strong>abonnements IPTV premium</strong> se déclinent en quatre formules — Bronze, Gold, Platinum et Exclusive — dont la durée s'étend de 12 à 24 mois. À cela s'ajoute un second réglage souvent négligé : le nombre de connexions simultanées. Une seule connexion suffit si un seul écran est utilisé à la fois ; un foyer où le salon, la chambre et une tablette fonctionnent en parallèle a besoin de deux ou trois connexions. Sur notre grille, la première connexion est facturée au tarif normal et chaque connexion supplémentaire bénéficie d'une remise de 10 %, ce qui rend l'équipement de plusieurs pièces nettement plus abordable qu'un second abonnement.</p>
     <p>Quelques repères utiles avant de choisir : évaluez le nombre d'écrans que vous comptez utiliser, vérifiez la stabilité de votre connexion — une liaison filaire ou un bon Wi-Fi 5 GHz reste préférable pour un téléviseur — et assurez-vous que l'appareil visé peut installer une application tierce. Ces trois éléments déterminent l'essentiel du confort quotidien.</p>
 
     <h3>Installation : à quoi s'attendre</h3>
@@ -1147,7 +1147,7 @@ p{margin:0}
   }
   /* 1re connexion plein tarif, chaque suivante remisee */
   function total(offre, n) {
-    return offre.prix * (1 + (n - 1) * (1 - C.remiseConnexion));
+    return n <= 1 ? offre.prix : Math.round((Math.round(offre.prix * (1 + (n - 1) * (1 - C.remiseConnexion))) - 0.01) * 100) / 100;
   }
 
   var conns = {};
