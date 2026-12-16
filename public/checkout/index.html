@@ -1374,5 +1374,6 @@ r.addEventListener('click',function(e){
  r.querySelectorAll('[class*=menu],[class*=mobile],[class*=drawer],[class*=panel],[class*=offcanvas],[id*=menu],[id*=mobile],[id*=drawer],nav,ul').forEach(function(x){if(x!==b&&!x.contains(b)&&x.tagName!=='A')t.push(x)});
  t.forEach(function(x){if(!x)return;C.forEach(function(c){x.classList.toggle(c,on)});
    var cs=getComputedStyle(x);if(x!==b&&cs.maxHeight&&cs.maxHeight!=='none'||x.style.maxHeight){x.style.maxHeight=on?'none':''}});
- b.setAttribute('aria-expanded',on?'true':'false');});});})();</script></body>
+ b.setAttribute('aria-expanded',on?'true':'false');});});})();</script><script id="sp-wa-click">(function(){var U="https://m3u-iptv.store/premium-api/wa-click.php";document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&e.target.closest("#wad");if(!a)return;var t="";try{t=new URL(a.href).searchParams.get("text")||""}catch(x){}var d=JSON.stringify({text:t,page:location.href});try{if(navigator.sendBeacon&&navigator.sendBeacon(U,new Blob([d],{type:"text/plain"})))return}catch(x){}try{fetch(U,{method:"POST",body:d,keepalive:true,mode:"no-cors"})}catch(x){}},true)})();</script>
+</body>
 </html>
