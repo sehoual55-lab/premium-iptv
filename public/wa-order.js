@@ -1,7 +1,7 @@
 /* wa-order.js v11 (2026-12-17) — no checkout: plan / buy buttons open WhatsApp with a ready message ("Bonjour, je veux le plan <plan> (<prix>), comment je peux payer ?"). General WhatsApp links stay as they are. */
 (function () {
   "use strict";
-  var DEFAULT_WA = "447412820613";
+  var DEFAULT_WA = "447412836986";
   var BUY = /(buy|order|commander|acheter|choisir|je choisis|s'abonner|abonner|souscrire|kaufen|bestellen|jetzt|w(ä|a)hlen|subscribe|get (it|started|now)|choose|select plan|start now|comprar|assinar|contratar|ordina|acquista|scegli|abbonati|bestel|kies|kopen|satın|abone|paketi se\u00e7|paketi sec|plan\u0131 se\u00e7|sipari\u015f|siparis|commencer|inizia|loslegen|come\u00e7ar|comenzar|empezar)/i;
   var PRICE = /([€£$]\s?\d+([.,]\d{1,2})?|\d+([.,]\d{1,2})?\s?(€|£|\$|eur|usd|gbp|chf|r\$))/i;
   var DUR = /(\d+)\s*(mois|months?|mo(?![a-z])|monate?n?|meses|mesi|maanden|maand|ay(?![a-z\u00e7\u011f\u0131\u00f6\u015f\u00fc])|jahre?|years?|ans?(?![a-z])|anos?|anni|jaar)/i;
@@ -138,7 +138,7 @@
 
   /* ---- 2026-12-17: no checkout any more. A plan button opens WhatsApp with a ready message. ---- */
   var W = window.WA_ONLY || {};
-  var NUM = String(W.num || "447412820613");
+  var NUM = String(W.num || "447412836986");
   var PLANS = W.plans || [["excl", "Exclusive", 84.99], ["plat", "Platinum", 59.99], ["gold", "Gold", 49.99], ["bronz", "Bronze", 39.99]];            /* [regex source, name shown in the message, price for 1 connection] */
   function norm(s) { s = String(s || ""); try { s = s.normalize("NFD").replace(/[̀-ͯ]/g, ""); } catch (e) {} return s.toLowerCase(); }
   function planOf(s) {
