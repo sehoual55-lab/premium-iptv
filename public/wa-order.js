@@ -1,4 +1,4 @@
-/* wa-order.js v11 (2026-12-17) — no checkout: plan / buy buttons open WhatsApp with a ready message ("Bonjour, je veux le plan <plan> (<prix>), comment je peux payer ?"). General WhatsApp links stay as they are. */
+/* wa-order.js v11 (2026-12-17) — no checkout: plan / buy buttons open WhatsApp with a ready message ("Bonjour, je veux le plan <plan> (<prix>), comment je peux payer ? (premium-iptv.website)"). General WhatsApp links stay as they are. */
 (function () {
   "use strict";
   var DEFAULT_WA = "447412836986";
@@ -158,9 +158,9 @@
     return best !== null && Math.abs(best - exp) <= exp * 0.06 ? best : exp;
   }
   function waText(plan, n, card) {
-    if (!plan) return "Bonjour, je veux un abonnement IPTV, comment je peux payer ?";
+    if (!plan) return "Bonjour, je veux un abonnement IPTV, comment je peux payer ? (premium-iptv.website)";
     var price = eur(shownPrice(card, total(plan[2], n)));
-    return "Bonjour, je veux le plan {p} ({t}), comment je peux payer ?".replace("{p}", plan[1] + (n > 1 ? " · " + n + " connexions" : "")).replace("{t}", price);
+    return "Bonjour, je veux le plan {p} ({t}), comment je peux payer ? (premium-iptv.website)".replace("{p}", plan[1] + (n > 1 ? " · " + n + " connexions" : "")).replace("{t}", price);
   }
   function openWa(text) {
     var url = "https://wa.me/" + NUM + "?text=" + encodeURIComponent(text);
