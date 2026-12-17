@@ -1,4 +1,4 @@
-/* wa-order.js v10 (2026-11-01) — plan "Buy" buttons open the checkout page (/checkout/?pack=…&n=…); WhatsApp links stay WhatsApp. */
+/* wa-order.js v11 (2026-12-17) — no checkout: plan / buy buttons open WhatsApp with a ready message ("Bonjour, je veux le plan <plan> (<prix>), comment je peux payer ?"). General WhatsApp links stay as they are. */
 (function () {
   "use strict";
   var DEFAULT_WA = "447412820613";
@@ -111,7 +111,7 @@
       if (act && digit(txt(act))) return digit(txt(act));
       if (root === card && card.getAttribute("data-conn") && digit(card.getAttribute("data-conn"))) return digit(card.getAttribute("data-conn"));
     }
-    var up = param(href, ["conn", "connections", "connexions", "screens", "devices"]);
+    var up = param(href, ["n", "c", "conn", "connections", "connexions", "screens", "devices"]);
     if (digit(up)) return digit(up);
     return 0;
   }
@@ -120,27 +120,6 @@
     if (!href || href.indexOf("?") < 0) return "";
     try { var u = new URL(href, location.href); for (var i = 0; i < names.length; i++) { var v = u.searchParams.get(names[i]); if (v) return v; } } catch (e) {}
     return "";
-  }
-
-  function message(plan, dur, n) {
-    var P = (plan || "").toUpperCase(), D = dur ? " (" + dur + ")" : "", L = lang();
-    var M = {
-      fr: "Je souhaite commander l'Offre " + P + D + " pour " + n + " connexion" + (n > 1 ? "s" : "") + " et recevoir une assistance pour la mise en route.",
-      de: "Ich möchte das Paket " + P + D + " für " + n + " Verbindung" + (n > 1 ? "en" : "") + " bestellen und Hilfe bei der Einrichtung erhalten.",
-      pt: "Quero encomendar o plano " + P + D + " para " + n + (n > 1 ? " conexões" : " conexão") + " e receber ajuda com a configuração.",
-      it: "Vorrei ordinare il piano " + P + D + " per " + n + (n > 1 ? " connessioni" : " connessione") + " e ricevere assistenza per la configurazione.",
-      nl: "Ik wil het pakket " + P + D + " bestellen voor " + n + " verbinding" + (n > 1 ? "en" : "") + " en hulp krijgen bij de installatie.",
-      es: "Quiero pedir el plan " + P + D + " para " + n + (n > 1 ? " conexiones" : " conexión") + " y recibir ayuda con la configuración.",
-      tr: P + D + " paketini " + n + " bağlantı için sipariş etmek ve kurulum desteği almak istiyorum.",
-      en: "I would like to order the " + P + " plan" + D + " for " + n + " connection" + (n > 1 ? "s" : "") + " and get help with the setup."
-    };
-    return M[L] || M.en;
-  }
-
-  function go(url) {
-    var w = null;
-    try { w = window.open(url, "_blank"); } catch (e) {}
-    if (!w) location.href = url;
   }
 
   function firstPlanCard() {
@@ -156,38 +135,79 @@
     }
     return null;
   }
-  var CK = window.CHECKOUT_URL || "/checkout/";
-  var KEYS = [[/excl/i, "Exclusive"], [/plat/i, "Platinum"], [/gold|\bor\b/i, "Gold"], [/bronz/i, "Bronze"]];
-  function packKey(s) { s = String(s || ""); for (var i = 0; i < KEYS.length; i++) if (KEYS[i][0].test(s)) return KEYS[i][1]; return ""; }
-  function go2(pack, n) { try { window.__trk && window.__trk("offer", { pl: pack || "Gold", k: n || 1 }); } catch (x) {} location.href = CK + "?pack=" + encodeURIComponent(pack || "Gold") + "&n=" + (n || 1); }
+
+  /* ---- 2026-12-17: no checkout any more. A plan button opens WhatsApp with a ready message. ---- */
+  var W = window.WA_ONLY || {};
+  var NUM = String(W.num || "447412820613");
+  var PLANS = W.plans || [["excl", "Exclusive", 84.99], ["plat", "Platinum", 59.99], ["gold", "Gold", 49.99], ["bronz", "Bronze", 39.99]];            /* [regex source, name shown in the message, price for 1 connection] */
+  function norm(s) { s = String(s || ""); try { s = s.normalize("NFD").replace(/[̀-ͯ]/g, ""); } catch (e) {} return s.toLowerCase(); }
+  function planOf(s) {
+    s = norm(s); if (!s) return null;
+    for (var i = 0; i < PLANS.length; i++) if (new RegExp(PLANS[i][0], "i").test(s)) return PLANS[i];
+    return null;
+  }
+  function total(p, n) { return n <= 1 ? p : Math.round((Math.round(p * (1 + (n - 1) * 0.9)) - 0.01) * 100) / 100; }
+  function eur(v) { return v.toFixed(2).replace(".", ",") + " €"; }
+  /* the total the card shows (closest amount in the card to the expected total), else the expected total */
+  function shownPrice(card, exp) {
+    if (!card) return exp;
+    var cl = card.cloneNode(true), rm = cl.querySelectorAll("del,s,strike,li,script,style,[class*=old],[class*=strike],[class*=was],[class*=save],[class*=permonth],[class*=per-month],[class*=pm],[class*=-mo],[class*=note]");
+    for (var r = 0; r < rm.length; r++) if (rm[r].parentNode) rm[r].parentNode.removeChild(rm[r]);
+    var t = (cl.textContent || "").replace(/\s+/g, " "), re = /(\d{1,4})\s?[.,]\s?(\d{2})(?!\d)/g, m, best = null;
+    while ((m = re.exec(t))) { var v = parseFloat(m[1] + "." + m[2]); if (best === null || Math.abs(v - exp) < Math.abs(best - exp)) best = v; }
+    return best !== null && Math.abs(best - exp) <= exp * 0.06 ? best : exp;
+  }
+  function waText(plan, n, card) {
+    if (!plan) return "Bonjour, je veux un abonnement IPTV, comment je peux payer ?";
+    var price = eur(shownPrice(card, total(plan[2], n)));
+    return "Bonjour, je veux le plan {p} ({t}), comment je peux payer ?".replace("{p}", plan[1] + (n > 1 ? " · " + n + " connexions" : "")).replace("{t}", price);
+  }
+  function openWa(text) {
+    var url = "https://wa.me/" + NUM + "?text=" + encodeURIComponent(text);
+    window.__waLast = url;
+    if (window.__waDry) return url;
+    /* a detached link: opens a new tab like the site's WhatsApp links, and no other click script rewrites the text */
+    var a = document.createElement("a");
+    a.href = url; a.target = "_blank"; a.rel = "noopener";
+    try { a.click(); } catch (e) { location.href = url; }
+    return url;
+  }
+  window.__waGo = function (pack, n, card) {
+    var plan = planOf(pack) || (card ? planOf(txt(card).slice(0, 160)) : null);
+    n = parseInt(n, 10) || 1; if (n < 1 || n > 10) n = 1;
+    try { window.__trk && window.__trk("offer", { pl: plan ? plan[1] : "", k: n }); } catch (x) {}
+    return openWa(waText(plan, n, card));
+  };
+  var CKRX = /(^|\/)(checkout|commande)(\/|\?|$|\.html)/i;
 
   window.addEventListener("click", function (e) {
     var t = e.target && e.target.closest ? e.target.closest("a,button,[role=button],input[type=submit]") : null;
     if (!t || t.closest("[data-no-checkout]") || t.closest("form")) return;
     var href = t.getAttribute("href") || "";
+    var path = href.replace(/^https?:\/\/[^\/]+/i, function (h) { return h.replace(/^https?:\/\//i, "").toLowerCase() === location.host.toLowerCase() ? "" : h; });
+    var toCk = !/^https?:/i.test(path) && CKRX.test(path.split("#")[0]);
     var label = txt(t) || t.value || "";
-    if (/whats\s?app/i.test(label) || /\bwa\b|btn-wa|whatsapp/i.test(String(t.className || ""))) return;
-    if (!isBuy(t)) return;
-    if (/^#./.test(href) && !/^#!?$/.test(href) && !/wa\.me|checkout/.test(href) && !t.hasAttribute("data-plan") && !t.hasAttribute("data-plan-name")) return;
-    if (/^\/(?!checkout|commande|order\b|bestellung)[a-z]/i.test(href) && !/wa\.me/.test(href)) return; /* normal navigation links (e.g. to the pricing page) */
+    if (!toCk && (/whats\s?app/i.test(label) || /\bwa\b|btn-wa|whatsapp/i.test(String(t.className || "")))) return;
+    if (!toCk && !isBuy(t)) return;
+    if (!toCk && /#./.test(href) && !/wa\.me/.test(href) && !t.hasAttribute("data-plan") && !t.hasAttribute("data-plan-name")) return; /* in-page links (#offres, index.html#plans) */
+    if (!toCk && /^\/[a-z]/i.test(href) && !/wa\.me/.test(href)) return; /* normal navigation links (e.g. to the pricing page) */
     var card = findCard(t);
     var urlPlan = param(href, ["plan", "package", "pack", "offer", "offre", "formule", "forfait", "paket", "plano"]);
     var raw = urlPlan || t.getAttribute("data-plan") || t.getAttribute("data-plan-name") || (card ? planName(t, card) : "");
-    var clean = String(raw || "").replace(STRIP, "").replace(TAIL, "").trim();
-    var pack = packKey(raw) || (clean.length > 1 && clean.length < 30 ? clean : "") || (card ? packKey(txt(card).slice(0, 160)) : "");
     if (!card && !raw) {
-      var pc = firstPlanCard();
+      var pc = toCk ? null : firstPlanCard();
       if (pc) {
         e.preventDefault(); e.stopImmediatePropagation(); window.__ckLast = { scroll: true }; try { window.__trk && window.__trk("cta"); } catch (x) {}
         if (!window.__waDry) { var y = pc.getBoundingClientRect().top + window.pageYOffset - 90; window.scrollTo({ top: y, behavior: "smooth" }); }
         return;
       }
     }
-    var n = card ? connections(card, href) : (parseInt(param(href, ["n", "conn", "connections"]), 10) || 1);
+    var n = card ? connections(card, href) : (parseInt(param(href, ["n", "c", "conn", "connections", "connexions"]), 10) || 1);
     if (n < 1 || n > 10) n = 1;
-    window.__ckLast = { pack: pack || "Gold", n: n };
     e.preventDefault(); e.stopImmediatePropagation();
-    if (!window.__waDry) go2(pack, n);
+    var plan = planOf(raw) || (card ? planOf(txt(card).slice(0, 160)) : null);
+    window.__ckLast = { pack: plan ? plan[1] : "", n: n };
+    window.__waGo(raw, n, card);
   }, true);
 })();
 (function(){if(window.__trkOn)return;var s=document.createElement('script');s.src='https://m3u-iptv.store/stats-api/t.js?d='+new Date().toISOString().slice(0,10).replace(/-/g,'');s.async=true;(document.head||document.documentElement).appendChild(s)})();
